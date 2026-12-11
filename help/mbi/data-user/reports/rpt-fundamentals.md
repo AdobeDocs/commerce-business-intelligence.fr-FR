@@ -75,12 +75,12 @@ Ventilez votre mesure en ses composants principaux. Vous devez connaître le nom
 
 * Le tableau qui enregistre une ligne de données chaque fois qu’une personne s’enregistre
 * Le tableau qui enregistre une ligne de données chaque fois qu’un utilisateur effectue un achat
-* La colonne qui peut être utilisée pour joindre ou référencer la table de `purchase` à la table de `customer`. Cela nous permet de savoir qui a effectué un achat
+* La colonne qui peut être utilisée pour joindre ou référencer la table `purchase` à la table `customer` - cela nous permet de savoir qui a effectué un achat
 
 À un niveau plus granulaire, vous devez identifier les champs de données exacts utilisés pour cette analyse :
 
-* Le tableau et la colonne de données qui contiennent la date d’enregistrement d’un client ou d’une cliente : par exemple, `user.created\_at`
-* Le tableau et la colonne de données contenant une date d’achat : par exemple, `order.created\_at`
+* Le tableau et la colonne de données contenant la date d’enregistrement d’un client, par exemple `user.created\_at`
+* Le tableau et la colonne de données qui contiennent une date d’achat : par exemple `order.created\_at`
 
 ## Création de colonnes de données pour l&#39;analyse
 
@@ -90,11 +90,11 @@ Outre les colonnes de données natives décrites ci-dessus, vous avez également
 
 qui est ensuite utilisé pour créer :
 
-* `Time between a customer's registration date and first purchase date`, qui renvoie le temps écoulé par un utilisateur spécifique entre l’enregistrement et la première date d’achat. C’est la base de votre mesure ultérieurement.
+* `Time between a customer's registration date and first purchase date`, qui renvoie le temps écoulé par un utilisateur spécifique entre l&#39;enregistrement et la première date d&#39;achat. C’est la base de votre mesure ultérieurement.
 
-Ces deux champs doivent être créés au niveau de l’utilisateur (par exemple, dans le tableau `user` ). Cela permet de normaliser l&#39;analyse moyenne par les utilisateurs (en d&#39;autres termes, le dénominateur dans ce calcul de moyenne est le nombre d&#39;utilisateurs).
+Ces deux champs doivent être créés au niveau de l&#39;utilisateur (par exemple, sur la table `user`). Cela permet de normaliser l&#39;analyse moyenne par les utilisateurs (en d&#39;autres termes, le dénominateur dans ce calcul de moyenne est le nombre d&#39;utilisateurs).
 
-C&#39;est là que [!DNL Commerce Intelligence] intervient ! Vous pouvez utiliser votre [!DNL Commerce Intelligence] Data Warehouse pour créer les colonnes ci-dessus. Contactez l’équipe d’analystes d’Adobe et fournissez la définition spécifique de vos nouvelles colonnes à créer. Vous pouvez également utiliser l’[éditeur de colonnes](../../data-analyst/data-warehouse-mgr/creating-calculated-columns.md).
+C&#39;est là que [!DNL Commerce Intelligence] entre en jeu ! Vous pouvez utiliser votre Data Warehouse [!DNL Commerce Intelligence] pour créer les colonnes ci-dessus. Contactez l’équipe d’analystes d’Adobe et fournissez la définition spécifique de vos nouvelles colonnes à créer. Vous pouvez également utiliser l’[éditeur de colonnes](../../data-analyst/data-warehouse-mgr/creating-calculated-columns.md).
 
 Il est recommandé d’éviter de créer directement ces champs de données calculés dans votre base de données, car cela alourdit inutilement les serveurs de production.
 
@@ -105,13 +105,13 @@ Maintenant que vous disposez des champs de données requis pour l’analyse, il 
 Ici, vous devez effectuer le calcul suivant :
 
 
-_[SOMME des `Time between a customer's registration date and first purchase date`] / [Nombre total de clients qui se sont inscrits et qui ont acheté]_
+_[SOMME de `Time between a customer's registration date and first purchase date`] / [Nombre total de clients inscrits et achetés]_
 
 Et vous souhaitez que ce calcul soit porté au fil du temps, ou en tendance, en fonction de la date d’enregistrement d’un client. Et voici comment [créer cette mesure](../../data-user/reports/ess-manage-data-metrics.md) dans [!DNL Commerce Intelligence] :
 
-1. Accédez à **[!UICONTROL Data]** et sélectionnez l’onglet `Metrics` .
-1. Cliquez sur **[!UICONTROL Add New Metric]** et sélectionnez la table de `user` (où vous avez créé les dimensions ci-dessus).
-1. Dans la liste déroulante, sélectionnez `Average` dans la colonne `Time between a customer's registration date and first purchase date` du tableau `user` trié par la colonne `Customer's registration date` .
+1. Accédez à **[!UICONTROL Data]** et sélectionnez l’onglet `Metrics`.
+1. Cliquez sur **[!UICONTROL Add New Metric]** et sélectionnez la table `user` (où vous avez créé les dimensions ci-dessus).
+1. Dans la liste déroulante, sélectionnez `Average` dans la colonne `Time between a customer's registration date and first purchase date` du tableau `user` trié par colonne `Customer's registration date`.
 1. Ajoutez des filtres ou des ensembles de filtres appropriés.
 
 Cette mesure est maintenant prête.
@@ -120,16 +120,16 @@ Cette mesure est maintenant prête.
 
 La nouvelle mesure étant configurée, vous pouvez l’utiliser pour générer des rapports sur le temps moyen écoulé entre l’enregistrement et la première date d’achat, par date d’enregistrement.
 
-Il vous suffit d’accéder à n’importe quel tableau de bord et de [créer un rapport](../../data-user/reports/ess-manage-data-metrics.md) en utilisant la mesure créée ci-dessus.
+Accédez simplement à n’importe quel tableau de bord et [créez un rapport](../../data-user/reports/ess-manage-data-metrics.md) à l’aide de la mesure créée ci-dessus.
 
 ### `Visual Report Builder` {#visualrb}
 
-[La `Visual Report Builder`](../../data-user/reports/ess-rpt-build-visual.md) est le moyen le plus simple de visualiser vos données. Si vous ne connaissez pas SQL ou si vous souhaitez créer rapidement un rapport, le Visual Report Builder est le meilleur choix. En quelques clics seulement, vous pouvez ajouter des mesures, segmenter vos données et créer des rapports pour à l’échelle de votre organisation. Cette option est parfaite pour les débutants comme pour les experts, car elle ne nécessite aucune expertise technique.
+[Le `Visual Report Builder`](../../data-user/reports/ess-rpt-build-visual.md) est le moyen le plus simple de visualiser vos données. Si vous ne connaissez pas SQL ou si vous souhaitez créer rapidement un rapport, le Visual Report Builder est le meilleur choix. En quelques clics seulement, vous pouvez ajouter des mesures, segmenter vos données et créer des rapports pour à l’échelle de votre organisation. Cette option est parfaite pour les débutants comme pour les experts, car elle ne nécessite aucune expertise technique.
 
 |  |  |
 |--- |--- |
 | **C&#39;est parfait pour...** | **Ce n&#39;est pas si génial pour...** |
-| - Tous les niveaux d’analyse/d’expérience technique<br>- Création rapide de rapports<br>- Création d’analyses à partager avec d’autres utilisateurs | - Analyses qui nécessitent des fonctions spécifiques à SQL<br>- Test de nouvelles colonnes - Les colonnes calculées dépendent des cycles de mise à jour pour le remplissage de données initial, contrairement à celles créées à l’aide de SQL. |
+| - Tous les niveaux d’analyse/d’expérience technique<br>- Création rapide de rapports<br>- Création d’analyses à partager avec d’autres utilisateurs | - Analyses nécessitant des fonctions spécifiques à SQL<br>- Test de nouvelles colonnes - Les colonnes calculées dépendent des cycles de mise à jour pour le remplissage de données initial, contrairement à celles créées à l’aide de SQL. |
 
 {style="table-layout:auto"}
 
@@ -145,17 +145,17 @@ Lors de la création de rapports partagés avec d’autres membres de votre équ
 
 Voir ci-dessous :
 
-![Description du graphique](../../assets/Chart_Description.gif)
+![Description Du Graphique](../../assets/Chart_Description.gif)
 
 #### Exportation de rapports en tant qu’images
 
-Vous souhaitez inclure un rapport dans une présentation ou un document ? Tout rapport peut être enregistré en tant qu’image (au format PNG, PDF ou SVG) à l’aide du menu `Report Options` situé dans le coin supérieur droit de chaque rapport.
+Vous souhaitez inclure un rapport dans une présentation ou un document ? Tout rapport peut être enregistré en tant qu’image (au format PNG, PDF ou SVG) à l’aide du menu `Report Options`, situé dans le coin supérieur droit de chaque rapport.
 
 1. Cliquez sur l’icône d’engrenage dans le coin supérieur droit d’un rapport.
 1. Dans la liste déroulante, sélectionnez `Enlarge`.
-1. Lorsque le rapport s’agrandit, cliquez sur **[!UICONTROL Download]** dans le coin supérieur droit du rapport.
-1. Sélectionnez le format d’image souhaité dans la liste déroulante. Le téléchargement commence immédiatement.
+1. Lorsque le rapport s&#39;agrandit, cliquez sur **[!UICONTROL Download]** dans le coin supérieur droit du rapport.
+1. Select le format d’image souhaité dans la liste déroulante. Le téléchargement commence immédiatement.
 
 Voir ci-dessous :
 
-![Démonstration animée de l&#39;export d&#39;un rapport sous forme de fichier image](../../assets/exp-rep-as-image.gif)
+![Démonstration animée de l&#39;exportation d&#39;un rapport sous forme de fichier image](../../assets/exp-rep-as-image.gif)
